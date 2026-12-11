@@ -53,21 +53,21 @@ class Chamado{
         $stmt = $this->pdo->prepare($sql);
 
         
-        $stmt->bindParam(':id',$id,PDO::PARAM_STR);
+        $stmt->bindParam(':id',$id,PDO::PARAM_INT);
 
-        $stmt->bindParam(':titulo',$titulo,PDO::PARAM_STR);
+        $stmt->bindParam(':titulo',$titulo,PDO::PARAM_INT);
 
-        $stmt->bindParam(':descricao',$descricao,PDO::PARAM_STR);
+        $stmt->bindParam(':descricao',$descricao,PDO::PARAM_INT);
 
-        $stmt->bindParam(':prioridade',$prioridade,PDO::PARAM_STR);
+        $stmt->bindParam(':prioridade',$prioridade,PDO::PARAM_INT);
 
-        $stmt->bindParam(':status',$status,PDO::PARAM_STR);
+        $stmt->bindParam(':status',$status,PDO::PARAM_INT);
 
         return $stmt->execute();
     }
 
     public function excluir(int $id): bool{
-        $sql = "DELETE FROM chamdo WHERE id = :id";
+        $sql = "DELETE FROM chamado WHERE id = :id";
         $stmt = $this->pdo->prepare($sql);
         $stmt->bindParam(':id', $id, PDO::PARAM_INT);
         return $stmt->execute();
